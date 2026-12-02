@@ -1,9 +1,13 @@
 package Webtech.EinkaufsApp;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 public class Item {
@@ -11,11 +15,27 @@ public class Item {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @NotBlank
     private String name;
+
+    // Startwert 1: Ein POST ohne Menge bleibt gültig.
+    // @ColumnDefault: Vorhandene Zeilen in der DB bekommen beim Anlegen der Spalte ebenfalls 1.
+    @Min(1)
+    @ColumnDefault("1")
+    private int quantity = 1;
+
+    @NotBlank
+    @ColumnDefault("'Sonstiges'")
+    private String category = "Sonstiges";
+
     private boolean done;
 
     public Item() {}
 
+    // Jackson soll JSON über Item() und die Setter einlesen, nicht über diesen Konstruktor.
+    // Sonst müsste jedes JSON "done" enthalten.
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     public Item(String name, boolean done) {
         this.name = name;
         this.done = done;
@@ -35,6 +55,22 @@ public class Item {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public boolean isDone() {
