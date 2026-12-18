@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -87,5 +88,14 @@ class ItemServiceTest {
         doReturn(Optional.empty()).when(repository).findById(99L);
         assertThrows(ResponseStatusException.class, () -> service.delete(99L));
         verify(repository, never()).delete(any(Item.class));
+    }
+
+    @Test
+    void saveShouldIgnoreIdFromRequest() {
+        var item = new Item("Brot", false);
+        item.setId(1L);
+        service.save(item);
+        assertNull(item.getId());
+        verify(repository).save(item);
     }
 }

@@ -10,6 +10,7 @@ public class ItemService {
     @Autowired
     private ItemRepository repo;
     public Item save(Item item) {
+        item.setId(null);
         return repo.save(item);
     }
     public List<Item> getAll() {
