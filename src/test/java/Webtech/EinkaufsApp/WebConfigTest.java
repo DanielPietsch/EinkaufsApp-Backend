@@ -3,6 +3,7 @@ package Webtech.EinkaufsApp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -13,6 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // Prüft die CORS-Regeln aus WebConfig. Vor POST, PUT und DELETE fragt der Browser per OPTIONS,
 // ob die Seite, von der der Aufruf kommt (Origin), die API benutzen darf.
 @WebMvcTest(ItemController.class)
+@Import(SecurityConfig.class)
 class WebConfigTest {
     @Autowired
     private MockMvc mockMvc;

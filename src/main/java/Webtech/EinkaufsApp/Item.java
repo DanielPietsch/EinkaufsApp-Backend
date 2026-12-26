@@ -1,6 +1,7 @@
 package Webtech.EinkaufsApp;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,6 +31,10 @@ public class Item {
     private String category = "Sonstiges";
 
     private boolean done;
+
+    // Name des Kontos, dem der Artikel gehört. Kommt aus dem Token, nie aus dem JSON.
+    @JsonIgnore
+    private String owner;
 
     public Item() {}
 
@@ -79,5 +84,13 @@ public class Item {
 
     public void setDone(boolean done) {
         this.done = done;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 }
